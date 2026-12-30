@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Calculator Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="workspace">
+    <header class="topbar">
+      <div><p class="eyebrow">MATH WORKSPACE</p><h1>Scientific Calculator</h1></div>
+      <label class="theme-label">Theme
+        <select id="theme"><option value="midnight">Midnight</option><option value="aurora">Aurora</option><option value="light">Daylight</option></select>
+      </label>
+    </header>
+    <div class="layout">
+      <section class="panel calculator" aria-label="Calculator">
+        <div class="toolbar">
+          <button id="angle" type="button">DEG</button>
+          <span id="memoryStatus">Memory empty</span>
+        </div>
+        <div class="screen">
+          <label for="expression">Expression</label>
+          <input id="expression" maxlength="1024" autocomplete="off" spellcheck="false" placeholder="Enter an expression">
+          <output id="result" aria-live="polite">0</output>
+          <p id="error" role="status"></p>
+        </div>
+        <div class="memory" aria-label="Memory controls">
+          <button data-action="MC">MC</button><button data-action="MR">MR</button><button data-action="M+">M+</button><button data-action="M-">M−</button><button data-action="ans">Ans</button>
+        </div>
+        <div id="keys" class="keys" aria-label="Calculator keys"></div>
+        <details class="advanced"><summary>More functions</summary><div id="extra" class="keys"></div></details>
+        <details><summary>Calculation history</summary><ol id="history"></ol><button id="clearHistory">Clear history</button></details>
+      </section>
+      <aside class="panel assistant" aria-label="Math assistant">
+        <p class="eyebrow">LEARNING TOOLS</p><h2>Math assistant</h2>
+        <p class="muted">Get a hint for your current expression or ask a math question.</p>
+        <section class="hint-box">
+          <h3>Hint box</h3>
+          <p id="hint" aria-live="polite">Enter an expression to get a relevant hint.</p>
+          <button id="refreshHint">Refresh hint</button>
+          <button id="aiHint">Ask local AI for hint</button>
+        </section>
+        <section class="chat">
+          <h3>Ask the assistant</h3>
+          <label for="assistantMode">Response mode</label>
+          <select id="assistantMode"><option value="guide">Offline math guide</option><option value="ai">Local AI (Ollama)</option></select>
+          <p id="modeNote" class="muted small">The offline guide uses built-in math explanations.</p>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="askForm">
+            <label for="question">Your question</label>
+            <textarea id="question" rows="3" maxlength="1000" placeholder="How do I use logarithms?"></textarea>
+            <button class="primary" id="send" type="submit">Ask assistant</button>
+          </form>
+          <button id="explain">Explain current expression</button>
+          <button id="clearChat">Clear chat</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="engine.js"></script><script src="guide.js"></script><script src="app.js"></script>
+</body>
+</html>
